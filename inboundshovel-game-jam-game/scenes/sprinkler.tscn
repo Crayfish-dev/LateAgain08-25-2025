@@ -1,0 +1,114 @@
+[gd_scene load_steps=10 format=3 uid="uid://bq7ks65l5w7mw"]
+
+[ext_resource type="Texture2D" uid="uid://btbx6uibsibf5" path="res://assets/obstacles/sprinkler.png" id="1_arv75"]
+[ext_resource type="Script" uid="uid://b5ohsatgv751k" path="res://scripts/sprinkler.gd" id="1_gk1tc"]
+[ext_resource type="Texture2D" uid="uid://bv6tojnqer8wg" path="res://assets/particles_and_easter_eggs/water_splash.png" id="3_jvrxl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uquc4"]
+atlas = ExtResource("1_arv75")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk1tc"]
+atlas = ExtResource("1_arv75")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jvrxl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uquc4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk1tc")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_263ca"]
+size = Vector2(4, 7)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_263ca"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(1, -50, 0)
+initial_velocity_min = 209.31
+initial_velocity_max = 209.31
+gravity = Vector3(100, 600, 0)
+linear_accel_min = 100.0
+linear_accel_max = 100.0
+radial_accel_min = -2.23517e-06
+radial_accel_max = -2.23517e-06
+tangential_accel_min = -2.23517e-06
+tangential_accel_max = -2.23517e-06
+scale_min = 0.4
+scale_max = 0.8
+scale_over_velocity_max = 15.5
+hue_variation_min = -2.23517e-08
+hue_variation_max = -2.23517e-08
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gk1tc"]
+radius = 25.0
+height = 74.0
+
+[node name="Sprinkler" type="Area2D"]
+script = ExtResource("1_gk1tc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_jvrxl")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_263ca")
+disabled = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 1)
+emitting = false
+amount = 70
+sub_emitter = NodePath(".")
+texture = ExtResource("3_jvrxl")
+lifetime = 0.9
+explosiveness = 0.1
+trail_enabled = true
+trail_lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_263ca")
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="DamagingTimer" type="Timer" parent="."]
+wait_time = 3.5
+one_shot = true
+
+[node name="DamageArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(-33, -3)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_gk1tc")
+
+[node name="DamageArea2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea2"]
+position = Vector2(33, -3)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_gk1tc")
+
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="DamagingTimer" to="." method="_on_damaging_timer_timeout"]
+[connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="DamageArea2" to="." method="_on_damage_area_2_body_entered"]

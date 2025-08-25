@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://tdg8aepeqhge"]
+
+[ext_resource type="Texture2D" uid="uid://dqmss365oiklp" path="res://assets/obstacles/fallen_stick.png" id="1_t7fkx"]
+[ext_resource type="PackedScene" uid="uid://cec15t2hw27t3" path="res://scenes/stun_box.tscn" id="2_yu3ar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dylyc"]
+size = Vector2(8, 8)
+
+[node name="FallenStick" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-2, -1)
+shape = SubResource("RectangleShape2D_dylyc")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_t7fkx")
+
+[node name="stun_box" parent="." instance=ExtResource("2_yu3ar")]
+position = Vector2(0, -1)
+scale = Vector2(0.6, 0.6)
+stun_time = 1.0
+knockback = 10.0

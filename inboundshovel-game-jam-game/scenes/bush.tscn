@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://xkajlnxg7s2q"]
+
+[ext_resource type="Texture2D" uid="uid://dnnt1to8445xr" path="res://assets/obstacles/bush.png" id="1_lad4k"]
+[ext_resource type="PackedScene" uid="uid://cec15t2hw27t3" path="res://scenes/stun_box.tscn" id="2_ehqem"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ehqem"]
+radius = 7.0
+
+[node name="Bush" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_ehqem")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("1_lad4k")
+
+[node name="stun_box" parent="." instance=ExtResource("2_ehqem")]
+position = Vector2(0, -8)
+scale = Vector2(0.8, 0.8)
+stun_time = 3.0
+knockback = 100.0

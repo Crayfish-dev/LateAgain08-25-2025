@@ -1,0 +1,317 @@
+[gd_scene load_steps=22 format=3 uid="uid://d3a5vrsxqvb40"]
+
+[ext_resource type="Script" uid="uid://ced27dlssvs5d" path="res://scripts/too_late_screen.gd" id="1_f348k"]
+[ext_resource type="Texture2D" uid="uid://ci6cxgls7ial0" path="res://assets/UI/loser_backgroundpng.png" id="1_iuktk"]
+[ext_resource type="Texture2D" uid="uid://qwehd6v6b4gb" path="res://assets/UI/everycolourcube.png" id="2_iuktk"]
+[ext_resource type="Texture2D" uid="uid://ov6gi6q6072i" path="res://assets/UI/toolate.png" id="2_wkech"]
+[ext_resource type="Texture2D" uid="uid://bn34yfohuh816" path="res://assets/player/lateanimation.png" id="3_n81qt"]
+[ext_resource type="FontFile" uid="uid://yv0hm5sif21u" path="res://upheavtt.ttf" id="4_nmmno"]
+[ext_resource type="Texture2D" uid="uid://d0c1mmwotvdgc" path="res://assets/player/bossshouting.png" id="5_1nvl6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f348k"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f7w3"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fh16u"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnk1g"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8lj5"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lvja"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks34l"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o258r"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6xdx"]
+atlas = ExtResource("3_n81qt")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6xdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f348k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f348k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f348k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f348k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f7w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f7w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnk1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8lj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lvja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks34l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o258r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o258r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o258r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o258r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o258r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks34l")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6xdx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_axxjo"]
+font = ExtResource("4_nmmno")
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_wkech"]
+resource_name = "enter"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Everycolourcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.06667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.0941176, 0.0784314, 0.145098, 1), Color(0.0941176, 0.0784314, 0.145098, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Everycolourcube:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.46667, 3.56667, 3.66667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 3.5), Vector2(4, 4.389), Vector2(3.5, 3.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("text:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.4, 3.6),
+"transitions": PackedFloat32Array(0.176777, 0.225313),
+"update": 0,
+"values": [Vector2(4, 114), Vector2(4, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.49, 1.5, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r2nf4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Everycolourcube:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.0941176, 0.0784314, 0.145098, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Everycolourcube:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.5, 3.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("text:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 114)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n81qt"]
+_data = {
+&"RESET": SubResource("Animation_r2nf4"),
+&"enter": SubResource("Animation_wkech")
+}
+
+[node name="TooLateScreen" type="Node2D"]
+script = ExtResource("1_f348k")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(-576, -328)
+scale = Vector2(3.85, 3.3)
+texture = ExtResource("1_iuktk")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(16.5, -204)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("2_wkech")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-24, -3)
+scale = Vector2(9, 9)
+sprite_frames = SubResource("SpriteFrames_g6xdx")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-237, 117)
+scale = Vector2(6, 6)
+texture = ExtResource("5_1nvl6")
+
+[node name="text" type="Node2D" parent="."]
+position = Vector2(4, 114)
+
+[node name="Label" type="Label" parent="text"]
+offset_left = -332.0
+offset_top = 285.0
+offset_right = 434.0
+offset_bottom = 314.0
+text = "press SPACE to TRY again or ESC to  quit"
+label_settings = SubResource("LabelSettings_axxjo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_n81qt")
+}
+autoplay = "enter"
+
+[node name="Everycolourcube" type="Sprite2D" parent="."]
+modulate = Color(0.0941176, 0.0784314, 0.145098, 1)
+position = Vector2(15, 1.50003)
+scale = Vector2(83, 45.9375)
+texture = ExtResource("2_iuktk")
